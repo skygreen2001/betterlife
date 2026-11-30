@@ -34,14 +34,19 @@ if (!empty($_SERVER['HTTP_ORIGIN'])) {
 }
 
 /****************************************  安全防护: 管理员身份校验  ***********************************/
-// isPhpRedis 仅检查扩展是否安装，无需登录；其余操作均要求管理员已登录后台
+// isPhpRedis 仅检查扩展是否安装，无需登录；
 $isPhpRedis = @$redis_request["isPhpRedis"];
 if (!empty($isPhpRedis)) {
     echo class_exists("Redis") ? "true" : "false";
     return;
 }
-if (!HttpSession::isHave('user_id')) {
-    redis_json_error("未登录或登录已过期，请先登录后台", 401);
+
+// Redis 监控页是免登录直接访问的。开源版本其余操作均不要求管理员已登录后台，开源版本注释掉以下登录校验，企业版可自行启用登录校验
+$isOpenSource = true;
+if (!$isOpenSource) {
+    if (!HttpSession::isHave('user_id')) {
+        redis_json_error("未登录或登录已过期，请先登录后台", 401);
+    }
 }
 
 /****************************************  安全防护: CSRF Token 获取  ***********************************/

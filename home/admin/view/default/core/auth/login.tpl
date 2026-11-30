@@ -7,6 +7,7 @@
         <div class="content-wrapper">
           <div class="content">
             <form method="POST">
+              <input type="hidden" name="redirect" value="{$redirect|escape:'html'}">
               <div class="panel panel-body login-form">
                 <div class="bb-icon">BB</div>
 

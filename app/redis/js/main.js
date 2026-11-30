@@ -1,6 +1,26 @@
 Vue.config.debug = true;
 Vue.config.devtools = true;
 
+// Redis 管理接口要求后台登录态：未登录或登录过期时跳转到后台登录页，登录后回跳当前页面
+var redisLoginRedirecting = false;
+axios.interceptors.response.use(
+    function (response) {
+        return response;
+    },
+    function (error) {
+        var response = error.response;
+        var requestUrl = (error.config && error.config.url) || '';
+        if (response && response.status === 401 && !redisLoginRedirecting &&
+            requestUrl.indexOf('redis.php') !== -1) {
+            redisLoginRedirecting = true;
+            var backUrl = window.location.pathname + window.location.search;
+            var loginUrl = '../../index.php?go=admin.auth.login&redirect=' + encodeURIComponent(backUrl);
+            window.location.assign(loginUrl);
+        }
+        return Promise.reject(error);
+    }
+);
+
 var app = new Vue({
     el: '#app',
     data(){
