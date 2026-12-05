@@ -2,6 +2,11 @@
 
 require_once("../../init.php");
 
+// 显式启动 Session：CSRF Token 跨请求依赖 Session cookie；
+// 不先 session_start() 读写 $_SESSION 只会拿到每次请求独立的临时空数组，
+// 前端 GET 拿 token 与后续 POST 提交会落到不同的空 session，CSRF 校验必然失败。
+HttpSession::init();
+
 header("Referrer-Policy: no-referrer");
 header('Content-Type:application/json;charset=UTF-8');
 
@@ -504,10 +509,12 @@ function redis_json_error($message, $status_code = 400)
  */
 function redis_csrf_token()
 {
-    if (empty($_SESSION['redis_csrf_token'])) {
-        $_SESSION['redis_csrf_token'] = bin2hex(function_exists('random_bytes') ? random_bytes(32) : openssl_random_pseudo_bytes(32));
+    $token = HttpSession::get('redis_csrf_token');
+    if (empty($token)) {
+        $token = bin2hex(function_exists('random_bytes') ? random_bytes(32) : openssl_random_pseudo_bytes(32));
+        HttpSession::set('redis_csrf_token', $token);
     }
-    return $_SESSION['redis_csrf_token'];
+    return $token;
 }
 
 /**
@@ -515,10 +522,11 @@ function redis_csrf_token()
  */
 function redis_verify_csrf($token)
 {
-    if (empty($token) || empty($_SESSION['redis_csrf_token'])) {
+    $sessionToken = HttpSession::get('redis_csrf_token');
+    if (empty($token) || empty($sessionToken)) {
         return false;
     }
-    return hash_equals($_SESSION['redis_csrf_token'], $token);
+    return hash_equals($sessionToken, $token);
 }
 
 /**
