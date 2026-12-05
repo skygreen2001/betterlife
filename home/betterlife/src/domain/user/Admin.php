@@ -34,6 +34,12 @@ class Admin extends DataObject
      */
     public $realname;
     /**
+     * 邮箱地址，用于找回密码
+     * @var string
+     * @access public
+     */
+    public $email;
+    /**
      * 密码
      * @var string
      * @access public

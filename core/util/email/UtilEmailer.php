@@ -37,6 +37,26 @@ class UtilEmailer
      */
     private static $password = "XXXXX";
     /**
+     * 是否已配置 SMTP 账号密码。
+     * 未配置时找回密码流程会退化为「开发环境页面展示验证码」。
+     * @return bool
+     */
+    public static function isConfigured()
+    {
+        $username = self::config('smtp_username');
+        $password = self::config('smtp_password');
+        return !empty($username) && !empty($password);
+    }
+
+    /**
+     * 读取邮件配置项
+     */
+    private static function config($key, $default = null)
+    {
+        return isset(Gc::$email_config[$key]) ? Gc::$email_config[$key] : $default;
+    }
+
+    /**
      * 发送邮件
      * @param string $fromaddress 发件人地址
      * @param string $fromname 发件人姓名
@@ -49,10 +69,8 @@ class UtilEmailer
     {
         require_once("phpmailer/class.phpmailer.php");
         $mail           = new PHPMailer(); //建立邮件发送类
-        $mail->Host     = self::$host; //您的企业邮局域名
-        $mail->Port     = self::$port; //端口
-        $mail->Username = self::$username; //邮局用户名(请填写完整的email地址)
-        $mail->Password = self::$password; //邮局密码
+        $mail->Host     = self::config('SMTP', self::$host); //您的企业邮局域名
+        $mail->Port     = self::config('smtp_port', self::$port); //端口
         $mail->From     = $fromaddress; //邮件发送者email地址
         $mail->FromName = $fromname;
         $mail->AddAddress($toaddress, $toname); //接收邮件的email信箱("收件人email地址","收件人姓名")
@@ -61,7 +79,17 @@ class UtilEmailer
         $mail->IsHTML(true); //是否使用HTML格式
         $mail->CharSet  = "UTF-8"; //编码格式
         $mail->IsSMTP(); //使用SMTP方式发送
-        $mail->SMTPAuth = true; //启用SMTP验证功能
+        if (self::isConfigured()) {
+            $mail->Username   = self::config('smtp_username'); //邮局用户名(请填写完整的email地址)
+            $mail->Password   = self::config('smtp_password'); //邮局密码
+            $mail->SMTPAuth   = true; //启用SMTP验证功能
+            $secure           = self::config('smtp_secure', '');
+            if (!empty($secure)) {
+                $mail->SMTPSecure = $secure;
+            }
+        } else {
+            $mail->SMTPAuth = false;
+        }
         //$mail->AddAttachment($attach); //添加附件
         //$mail->AddReplyTo("", ""); //回复地址、名称
         //$mail->AltBody = "This is the body in plain text for non-HTML mail clients"; //附加信息

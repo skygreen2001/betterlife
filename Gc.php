@@ -35,9 +35,9 @@ class Gc
         'host'     => '127.0.0.1',//数据库主机[默认本地 localhost]
         // 'host'     => 'mysql',//数据库主机[docker mysql host]
         'port'     => '',//数据库端口
-        'database' => 'betterlife',//数据库名称
+        'database' => 'bb',//数据库名称
         'username' => 'root',//数据库用户名
-        'password' => '',//数据库密码
+        'password' => 'root',//数据库密码
         'prefix'   => 'bb_',//数据库表名前缀
         'debug'    => true//记录日志:数据库sql查询语句
     );
@@ -330,6 +330,14 @@ class Gc
         'smtp_port'     => '25',
         'sendmail_from' => 'skygreen2001@sina.com',
         /**
+         * 找回密码邮件走 SMTP 时需要填写以下三项；
+         * 留空则使用 PHP 自带 mail()，开发环境会在页面上直接展示验证码。
+         */
+        'smtp_auth'     => false,
+        'smtp_secure'   => '',
+        'smtp_username' => '',
+        'smtp_password' => '',
+        /**
          * 可在php.ini中设置sendmail_path，无法通过ini_set实时设置，因为它只能在php.ini或者httpd.conf中设置。
          *
          * 因为官网文档【http://php.net/manual/en/mail.configuration.php】: sendmail_path '/usr/sbin/sendmail -t -i' PHP_INI_SYSTEM
@@ -341,6 +349,20 @@ class Gc
         'mailto' => 'skygreen_2001@sina.com'
     );
     //</editor-fold>
+
+    /**
+     * 后台忘记密码：邮箱验证码找回配置
+     * @var array
+     * @static
+     */
+    public static $password_reset_config = array(
+        'code_length'      => 6,   // 验证码位数
+        'code_ttl'         => 900, // 验证码有效期(秒)
+        'resend_interval'  => 60,  // 两次发送的最小间隔(秒)
+        'max_attempts'     => 5,   // 验证码最多输错次数
+        'verify_window'    => 600  // 校验通过后允许多久内设置新密码(秒)
+    );
+
     /**
      * 日志的配置
      *

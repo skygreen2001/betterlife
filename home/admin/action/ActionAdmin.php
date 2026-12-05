@@ -17,7 +17,11 @@ class ActionAdmin extends ActionBasic
 
         $globalPage = array(
             "admin.auth.register",
-            "admin.auth.login"
+            "admin.auth.login",
+            "admin.auth.forgot",
+            "admin.auth.sendcode",
+            "admin.auth.verifycode",
+            "admin.auth.resetpassword"
         );
 
         if (!in_array($this->data["go"], $globalPage) && !HttpSession::isHave('user_id')) {

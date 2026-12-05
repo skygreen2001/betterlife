@@ -41,7 +41,7 @@
                     </div>
 
                     <div class="col-sm-6 text-right">
-                      <a href="{$url_base}admin/todo.php">忘记密码? </a>
+                      <a href="{$url_base}index.php?go=admin.auth.forgot">忘记密码? </a>
                     </div>
                   </div>
                 </div>
