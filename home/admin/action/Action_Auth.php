@@ -18,6 +18,93 @@ class Action_Auth extends ActionAdmin
     }
 
     /**
+     * 修改密码：当前账号已登录时可修改自己的登录密码
+     */
+    public function changepassword()
+    {
+        $this->view->set("message", "");
+        $this->view->set("csrf_token", $this->changeCsrfToken());
+
+        if (empty($_POST)) {
+            return;
+        }
+
+        $sent = "";
+        if (isset($_POST["csrf_token"])) {
+            $sent = $_POST["csrf_token"];
+        }
+        if (!is_string($sent) || $sent === "" || !hash_equals($this->changeCsrfToken(), $sent)) {
+            $this->view->set("message", "请求已过期，请刷新页面后重试");
+            return;
+        }
+
+        $current = isset($_POST["current_password"]) ? (string)$_POST["current_password"] : "";
+        $password = isset($_POST["password"]) ? (string)$_POST["password"] : "";
+        $confirm  = isset($_POST["confirm"]) ? (string)$_POST["confirm"] : "";
+        $adminId  = (int)HttpSession::get("user_id");
+        $admin    = $adminId > 0 ? Admin::getById($adminId) : null;
+
+        if (empty($admin)) {
+            $this->view->set("message", "登录状态已失效，请重新登录");
+            return;
+        }
+        if ($current === "" || $password === "" || $confirm === "") {
+            $this->view->set("message", "请填写完整信息");
+            return;
+        }
+        if (!self::passwordMatches($current, $admin->password)) {
+            $this->view->set("message", "当前密码不正确");
+            return;
+        }
+        if (strlen($password) < 5) {
+            $this->view->set("message", "新密码至少需要 5 位");
+            return;
+        }
+        if (strlen($password) > 64) {
+            $this->view->set("message", "新密码不能超过 64 位");
+            return;
+        }
+        if ($password !== $confirm) {
+            $this->view->set("message", "两次输入的新密码不一致");
+            return;
+        }
+        if (self::passwordMatches($password, $admin->password)) {
+            $this->view->set("message", "新密码不能与当前密码相同");
+            return;
+        }
+
+        $hash    = password_hash($password, PASSWORD_DEFAULT);
+        $dao     = DataObject::dao();
+        $hashSql = $dao && $dao->connection ? $dao->connection->real_escape_string($hash) : addslashes($hash);
+        $updated = sqlExecute("UPDATE " . ConfigDb::orm("Admin") . " SET password='" . $hashSql . "' WHERE admin_id=" . $adminId);
+        if (!$updated) {
+            $this->view->set("message", "密码更新失败，请稍后重试");
+            return;
+        }
+
+        // 改密后要求重新登录，避免旧会话继续使用
+        HttpSession::remove("user_id");
+        HttpSession::remove("username");
+        HttpSession::remove("pwd_change_csrf");
+        LogMe::log("管理员密码已修改: " . $admin->username . " (ID:" . $adminId . ")");
+        $this->redirect("auth", "login", "changed=success");
+        exit;
+    }
+
+    /**
+     * 修改密码页面的 CSRF Token
+     */
+    private function changeCsrfToken()
+    {
+        $token = HttpSession::get("pwd_change_csrf");
+        if (empty($token)) {
+            $token = bin2hex(random_bytes(32));
+            HttpSession::set("pwd_change_csrf", $token);
+        }
+        return $token;
+    }
+
+    /**
      * 登录
      */
     public function login()
@@ -25,6 +112,8 @@ class Action_Auth extends ActionAdmin
         $message = "";
         if (isset($_GET['reset']) && $_GET['reset'] === 'success') {
             $message = "密码重置成功，请使用新密码登录";
+        } elseif (isset($_GET['changed']) && $_GET['changed'] === 'success') {
+            $message = "密码修改成功，请使用新密码登录";
         }
         $this->view->set("message", $message);
         $this->view->set("redirect", $this->safeRedirectPath());

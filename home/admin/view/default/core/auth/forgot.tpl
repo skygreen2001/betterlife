@@ -63,7 +63,7 @@
               <!-- step 3 -->
               <div class="forgot-step hidden" id="step-3">
                 <div class="form-group has-feedback has-feedback-left">
-                  <input id="password" type="password" class="form-control" placeholder="新密码（至少 6 位）" autocomplete="new-password">
+                  <input id="password" type="password" class="form-control" placeholder="新密码（至少 5 位）" autocomplete="new-password">
                   <div class="form-control-feedback"><i class="fa fa-lock text-muted"></i></div>
                 </div>
                 <div class="form-group has-feedback has-feedback-left">

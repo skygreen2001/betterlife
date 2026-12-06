@@ -233,8 +233,8 @@ class ServicePasswordReset
     public static function resetPassword($password, $confirm)
     {
         $password = (string)$password;
-        if (strlen($password) < 6) {
-            return self::fail("新密码至少需要 6 位");
+        if (strlen($password) < 5) {
+            return self::fail("新密码至少需要 5 位");
         }
         if (strlen($password) > 64) {
             return self::fail("新密码不能超过 64 位");

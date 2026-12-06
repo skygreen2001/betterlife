@@ -117,7 +117,7 @@
                       </a>
                     </ul>
                   </li>
-                  <form method="post">
+                  <form method="get" action="{$url_base}admin/todo.php">
                     <input id="searchtrip" type="text" value="" name="search" placeholder="搜你所想">
                     <button type="submit">
                       <i class="fa fa-search fa-2x" aria-hidden="true"></i>
