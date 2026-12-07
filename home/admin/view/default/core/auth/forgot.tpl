@@ -97,8 +97,27 @@
       {include file="$template_dir/layout/normal/footer.tpl"}
     </div>
 
+    <div id="pwd-loading" class="pwd-loading" aria-hidden="true">
+      <div class="pwd-loading-box">
+        <span class="pwd-spinner"></span>
+        <span id="pwd-loading-text">正在处理，请稍候…</span>
+      </div>
+    </div>
+
     <style type="text/css">
       /* 统一主题色：与登录页背景 / BB 图标一致的绿色 #77CC6E */
+      body.loading-open { overflow: hidden; }
+      .pwd-loading { position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100vw; height: 100vh;
+        z-index: 2147483647; background: rgba(16,24,32,.55); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+        display: none; align-items: center; justify-content: center; }
+      .pwd-loading.is-active { display: flex; }
+      .pwd-loading-box { background: #fff; border: 1px solid rgba(255,255,255,.6); border-radius: 8px;
+        padding: 22px 34px; min-width: 220px; box-shadow: 0 12px 40px rgba(0,0,0,.25);
+        text-align: center; color: #333; font-size: 14px; }
+      .pwd-loading-box .pwd-spinner { display: inline-block; width: 30px; height: 30px; margin-bottom: 12px;
+        border: 3px solid rgba(119,204,110,.25); border-top-color: #77CC6E; border-radius: 50%;
+        animation: pwd-spin .8s linear infinite; }
+      @keyframes pwd-spin { to { transform: rotate(360deg); } }
       .forgot-subtitle { margin: 8px 0 0; color: #999; font-size: 12px; }
       .steps { display: flex; margin: 22px 0 18px; border-bottom: 1px solid #eee; padding-bottom: 12px; }
       .steps .step { flex: 1; text-align: center; color: #bbb; font-size: 12px; }
@@ -138,6 +157,22 @@
         var currentStep = 1;
         var resendTimer = null;
         var lastRequest = { username: '', email: '' };
+        var loadingLabels = {
+          sendcode: '正在发送验证码，请勿关闭页面…',
+          verifycode: '正在校验验证码，请勿关闭页面…',
+          resetpassword: '正在重置密码，请勿关闭页面…'
+        };
+
+        function setLoading(text) {
+          $('#pwd-loading-text').text(text || '正在处理，请稍候…');
+          $('#pwd-loading').addClass('is-active').attr('aria-hidden', 'false');
+          $('body').addClass('loading-open');
+        }
+
+        function clearLoading() {
+          $('#pwd-loading').removeClass('is-active').attr('aria-hidden', 'true');
+          $('body').removeClass('loading-open');
+        }
 
         function showStep(step) {
           currentStep = step;
@@ -160,13 +195,15 @@
 
         function post(action, data, done) {
           data.csrf_token = csrf;
+          setLoading(loadingLabels[action]);
           $.ajax({
             url: endpoint + action,
             type: 'POST',
             data: data,
             dataType: 'json',
             success: function (res) { done(res || {}); },
-            error: function () { done({ success: false, message: '网络异常，请稍后重试' }); }
+            error: function () { done({ success: false, message: '网络异常，请稍后重试' }); },
+            complete: function () { clearLoading(); }
           });
         }
 
