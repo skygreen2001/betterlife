@@ -238,6 +238,7 @@ comment_language: zh-CN  # CEC default
 
 ## 开发工具
 
+* [WorkBuddy](https://www.workbuddy.cn/)
 * [TRAE SOLO CN](https://trae.cn/)
 * [Visual Studio Code](https://code.visualstudio.com/)
 * [CodeBuddy](https://www.codebuddy.cn/)
