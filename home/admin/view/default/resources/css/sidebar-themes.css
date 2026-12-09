@@ -55,6 +55,20 @@ body[data-sidebar-style] .sidebar.page-sidebar {
               background .28s ease-out, box-shadow .28s ease-out;
 }
 
+/* 前台内容页（博客、发现）—— 无侧边栏菜单，强制保持全宽单栏
+   这两个页面的 #sidebar 是空 div，套用主题会被撑成固定栏造成多余分栏。
+   作为 JS 层判断的兜底：即使脚本被缓存，也不会出现左右分栏。 */
+body[data-sidebar-style] .page-container.blog .sidebar.page-sidebar,
+body[data-sidebar-style] .page-container.featured .sidebar.page-sidebar {
+  display: none !important;
+}
+body[data-sidebar-style] .page-container.blog .content-wrapper,
+body[data-sidebar-style] .page-container.featured .content-wrapper {
+  display: block !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+
 /* 侧边栏内容：纵向 flex，便于滚动区 + 底部区 */
 body[data-sidebar-style] .sidebar-content {
   display: flex;

@@ -14,7 +14,7 @@
     {/if}
 
     <link rel="stylesheet" type="text/css" href="{$template_url}resources/css/public.css" />
-    <link rel="stylesheet" type="text/css" href="{$template_url}resources/css/sidebar-themes.css?v=7" />
+    <link rel="stylesheet" type="text/css" href="{$template_url}resources/css/sidebar-themes.css?v=8" />
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>

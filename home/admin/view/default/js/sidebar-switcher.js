@@ -93,6 +93,11 @@
   }
 
   $(function () {
+    // 前台无侧边栏菜单的页面（博客、发现等）不参与侧边栏主题：
+    // 这些页面的 #sidebar 是空 div，套用主题会把空 sidebar 撑成固定栏，造成多余的左右分栏。
+    // 没有 .sidebar-nav 即视为无侧边栏页面，直接跳过注入与主题应用，保持原版全宽布局。
+    if (!$('#sidebar .sidebar-nav').length) return;
+
     // 注入切换器
     $('body').append(buildSwitcher());
 
