@@ -1,0 +1,782 @@
+/*!
+ * Betterlife Admin — Sidebar Themes (6 styles + 原版)
+ * ---------------------------------------------------------------
+ * 通过 body[data-sidebar-style="1..6"] 切换风格；移除该属性 = 原版样式
+ * 必须在 common.css / public.css 之后加载
+ *
+ * 1 悬浮岛式     Floating Sidebar
+ * 2 深色重底     Dark Rail
+ * 3 磨砂玻璃     Glassmorphism
+ * 4 双层图标轨   Rail + Panel
+ * 5 悬停展开     Hover Expand
+ * 6 分组留白     Grouped Nav + Sticky Footer
+ * ---------------------------------------------------------------
+ */
+
+/* ===============================================================
+   0. 原版样式（未应用任何主题时）—— 隐藏主题专用元素
+   body 无 data-sidebar-style 属性时，原 common.css 样式完全生效
+   =============================================================== */
+.sidebar-brand,
+.sidebar-rail,
+.sidebar-footer,
+.nav-group-title {
+  display: none;
+}
+
+/* ===============================================================
+   0.1 通用基础 —— 所有主题风格共享
+   =============================================================== */
+
+/* 覆盖原 table-cell 布局， sidebar 统一 fixed 定位 */
+body[data-sidebar-style] .page-container,
+body[data-sidebar-style] .page-content {
+  display: block !important;
+}
+
+body[data-sidebar-style] .content-wrapper {
+  display: block !important;
+  width: auto !important;
+  transition: margin-left .28s ease-out;
+}
+
+body[data-sidebar-style] .sidebar.page-sidebar {
+  position: fixed !important;
+  top: 50px;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  height: auto !important;
+  display: block !important;
+  z-index: 1030;
+  overflow: hidden;
+  transition: width .28s ease-out, top .28s ease-out, left .28s ease-out,
+              bottom .28s ease-out, border-radius .28s ease-out,
+              background .28s ease-out, box-shadow .28s ease-out;
+}
+
+/* 侧边栏内容：纵向 flex，便于滚动区 + 底部区 */
+body[data-sidebar-style] .sidebar-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* 品牌区 */
+body[data-sidebar-style] .sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  flex: 0 0 56px;
+  padding: 0 18px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+body[data-sidebar-style] .sidebar-brand .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #5bcd60, #2e9e57);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 3px 10px rgba(91, 205, 96, .35);
+}
+
+body[data-sidebar-style] .sidebar-brand .brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+/* 主区：滚动列表 + 底部用户区 */
+body[data-sidebar-style] .sidebar-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 中间滚动区 */
+body[data-sidebar-style] .sidebar-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(130, 150, 170, .45) transparent;
+}
+
+body[data-sidebar-style] .sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+body[data-sidebar-style] .sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(130, 150, 170, .45);
+  border-radius: 10px;
+}
+body[data-sidebar-style] .sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 导航列表基础 —— 覆盖原 text-indent / float 图标 */
+body[data-sidebar-style] .sidebar-nav {
+  width: 100% !important;
+  padding: 8px 10px 20px;
+  margin: 0;
+  list-style: none;
+}
+
+body[data-sidebar-style] .sidebar-nav > li {
+  text-indent: 0 !important;
+  line-height: normal;
+  list-style: none;
+  position: relative;
+}
+
+body[data-sidebar-style] .sidebar-nav li a {
+  display: flex !important;
+  align-items: center;
+  gap: 11px;
+  height: 42px;
+  padding: 0 12px !important;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-indent: 0 !important;
+  transition: background .16s ease-out, color .16s ease-out;
+}
+
+body[data-sidebar-style] .sidebar-nav li a i.fa,
+body[data-sidebar-style] .sidebar-nav li a i.glyphicon {
+  float: none !important;
+  margin: 0 !important;
+  width: 18px;
+  flex: 0 0 18px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1;
+  color: inherit;
+  pointer-events: none;
+}
+
+body[data-sidebar-style] .sidebar-nav li a i.menu-right {
+  margin: 0 0 0 auto !important;
+  float: none !important;
+  font-size: 11px;
+  opacity: .6;
+  transition: transform .18s ease-out, opacity .18s ease-out;
+}
+
+body[data-sidebar-style] .sidebar-nav li a i.menu-right.rotated {
+  transform: rotate(90deg);
+}
+
+body[data-sidebar-style] .sidebar-nav li a span {
+  pointer-events: none;
+  transition: opacity .18s ease-out;
+}
+
+/* 子菜单 */
+body[data-sidebar-style] .sidebar-nav ul.sub-menu {
+  display: none;
+  padding: 4px 0 6px;
+  margin: 2px 0 4px;
+  list-style: none;
+  border-radius: 10px;
+}
+
+body[data-sidebar-style] .sidebar-nav ul.sub-menu li {
+  text-indent: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+body[data-sidebar-style] .sidebar-nav ul.sub-menu li a {
+  height: 34px;
+  padding-left: 40px !important;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+body[data-sidebar-style] .sidebar-nav ul.sub-menu li.nav-splitter {
+  height: 1px;
+  margin: 6px 12px !important;
+  background: rgba(130, 150, 170, .25) !important;
+}
+
+/* 分组标题 */
+body[data-sidebar-style] .nav-group-title {
+  display: block;
+  padding: 0 12px;
+  margin-top: 18px;
+  font-size: 11px;
+  line-height: 28px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: .55;
+  pointer-events: none;
+}
+
+body[data-sidebar-style] .nav-group-title:first-child {
+  margin-top: 4px;
+}
+
+/* 顶部折叠按钮（原有） */
+body[data-sidebar-style] .navigation-header {
+  height: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* 底部用户区 */
+body[data-sidebar-style] .sidebar-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px solid rgba(130, 150, 170, .18);
+}
+
+body[data-sidebar-style] .sidebar-footer .user-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5bcd60, #2e9e57);
+  color: #fff;
+  font-size: 15px;
+}
+
+body[data-sidebar-style] .sidebar-footer .user-meta {
+  min-width: 0;
+  overflow: hidden;
+}
+
+body[data-sidebar-style] .sidebar-footer .user-name {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body[data-sidebar-style] .sidebar-footer .user-role {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.5;
+  opacity: .55;
+}
+
+body[data-sidebar-style] .sidebar-footer .user-logout {
+  margin-left: auto;
+  font-size: 14px;
+  opacity: .6;
+  color: inherit;
+}
+
+body[data-sidebar-style] .sidebar-footer .user-logout:hover {
+  opacity: 1;
+}
+
+/* 图标轨（风格4用，默认隐藏） */
+body[data-sidebar-style] .sidebar-rail {
+  display: none;
+}
+
+/* ===============================================================
+   1. 悬浮岛式 Floating Sidebar
+   四边留 16px 外边距、圆角 20、低透明度柔和投影
+   =============================================================== */
+body[data-sidebar-style="1"] .sidebar.page-sidebar {
+  top: 66px;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  border: 1px solid rgba(15, 23, 42, .05);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, .14), 0 2px 8px rgba(15, 23, 42, .06);
+}
+body[data-sidebar-style="1"] .content-wrapper {
+  margin-left: 272px;
+}
+body[data-sidebar-style="1"] .sidebar-brand { color: #0f172a; }
+body[data-sidebar-style="1"] .sidebar-nav li a { color: #64748b; }
+body[data-sidebar-style="1"] .sidebar-nav li a:hover { color: #0f172a; background: rgba(15, 23, 42, .05); }
+body[data-sidebar-style="1"] .sidebar-nav li a.active { color: #fff; background: #2e9e57; box-shadow: 0 4px 12px rgba(46, 158, 87, .3); }
+body[data-sidebar-style="1"] .nav-group-title { color: #94a3b8; }
+body[data-sidebar-style="1"] .sidebar-footer { color: #334155; }
+body[data-sidebar-style="1"] .sidebar-nav ul.sub-menu { background: #f8fafc; }
+body[data-sidebar-style="1"] .sidebar-nav ul.sub-menu li a:hover { background: #eef2f6; }
+
+/* ===============================================================
+   2. 深色重底 Dark Rail
+   深色背景、常规项低对比浅灰文字、仅激活项高亮强调色
+   =============================================================== */
+body[data-sidebar-style="2"] .sidebar.page-sidebar {
+  top: 50px;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  border: 0;
+  border-radius: 0;
+  background: #0f172a;
+  box-shadow: 4px 0 20px rgba(15, 23, 42, .18);
+}
+body[data-sidebar-style="2"] .content-wrapper { margin-left: 240px; }
+body[data-sidebar-style="2"] .sidebar-brand { color: #f1f5f9; }
+body[data-sidebar-style="2"] .sidebar-nav li a { color: #64748b; }
+body[data-sidebar-style="2"] .sidebar-nav li a:hover { color: #cbd5e1; background: rgba(255, 255, 255, .045); }
+body[data-sidebar-style="2"] .sidebar-nav li a.active { color: #fff; background: #5bcd60; font-weight: 600; }
+body[data-sidebar-style="2"] .nav-group-title { color: #475569; }
+body[data-sidebar-style="2"] .sidebar-footer { color: #94a3b8; border-top-color: rgba(255, 255, 255, .08); }
+body[data-sidebar-style="2"] .sidebar-nav ul.sub-menu { background: rgba(255, 255, 255, .035); }
+body[data-sidebar-style="2"] .sidebar-nav ul.sub-menu li a:hover { background: rgba(255, 255, 255, .07); color: #e2e8f0; }
+
+/* ===============================================================
+   3. 磨砂玻璃 Glassmorphism
+   半透明背景、背景模糊 24px、亮白描边 1px
+   =============================================================== */
+body[data-sidebar-style="3"] {
+  min-height: 100vh;
+  background: #1a2a44;
+  background-image: radial-gradient(circle at 12% 8%, #5bcd6044, transparent 42%),
+                    radial-gradient(circle at 82% 28%, #6d8cff55, transparent 45%),
+                    radial-gradient(circle at 60% 92%, #b06dff33, transparent 50%),
+                    linear-gradient(135deg, #16233c, #243a5e);
+  background-attachment: fixed;
+}
+body[data-sidebar-style="3"] .sidebar.page-sidebar {
+  top: 66px;
+  left: 16px;
+  bottom: 16px;
+  width: 240px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 8px 32px rgba(10, 20, 45, .28);
+}
+body[data-sidebar-style="3"] .content-wrapper { margin-left: 272px; }
+body[data-sidebar-style="3"] .sidebar-brand { color: #fff; }
+body[data-sidebar-style="3"] .sidebar-nav li a { color: rgba(255, 255, 255, .82); }
+body[data-sidebar-style="3"] .sidebar-nav li a:hover { color: #fff; background: rgba(255, 255, 255, .16); }
+body[data-sidebar-style="3"] .sidebar-nav li a.active { color: #fff; background: rgba(91, 205, 96, .9); box-shadow: 0 4px 14px rgba(91, 205, 96, .35); }
+body[data-sidebar-style="3"] .nav-group-title { color: rgba(255, 255, 255, .65); }
+body[data-sidebar-style="3"] .sidebar-footer { color: #fff; border-top-color: rgba(255, 255, 255, .25); }
+body[data-sidebar-style="3"] .sidebar-nav ul.sub-menu { background: rgba(255, 255, 255, .1); }
+body[data-sidebar-style="3"] .sidebar-nav ul.sub-menu li a:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+body[data-sidebar-style="3"] .content-wrapper,
+body[data-sidebar-style="3"] .main-content { background: transparent !important; }
+/* 深色磨砂背景上，控制台标题与副标题改白色 */
+body[data-sidebar-style="3"] .home .page-header,
+body[data-sidebar-style="3"] .home h2 { color: #fff; }
+
+/* ===============================================================
+   4. 双层图标轨 Rail + Panel
+   左 72px 图标轨切换模块，右 240px 面板展示二级菜单
+   =============================================================== */
+body[data-sidebar-style="4"] .sidebar.page-sidebar {
+  top: 50px;
+  left: 0;
+  bottom: 0;
+  width: 312px;
+  background: #f8fafc;
+  border-right: 1px solid rgba(15, 23, 42, .07);
+}
+body[data-sidebar-style="4"] .content-wrapper { margin-left: 312px; }
+body[data-sidebar-style="4"] .sidebar-content {
+  display: grid;
+  grid-template-columns: 72px 240px;
+  grid-template-rows: 56px minmax(0, 1fr) auto;
+}
+body[data-sidebar-style="4"] .sidebar-rail {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 56px;
+  background: #0f172a;
+}
+body[data-sidebar-style="4"] .sidebar-rail .rail-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #64748b;
+  font-size: 17px;
+  text-decoration: none;
+  transition: background .18s ease-out, color .18s ease-out;
+}
+body[data-sidebar-style="4"] .sidebar-rail .rail-btn:hover { color: #cbd5e1; background: rgba(255, 255, 255, .06); }
+body[data-sidebar-style="4"] .sidebar-rail .rail-btn.active { color: #fff; background: #5bcd60; box-shadow: 0 4px 12px rgba(91, 205, 96, .35); }
+body[data-sidebar-style="4"] .sidebar-brand {
+  grid-column: 2;
+  grid-row: 1;
+  color: #0f172a;
+  padding-left: 16px;
+}
+body[data-sidebar-style="4"] .sidebar-main {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+body[data-sidebar-style="4"] .navigation-header { display: none !important; }
+body[data-sidebar-style="4"] .sidebar-nav { padding: 4px 12px 16px; }
+body[data-sidebar-style="4"] .sidebar-nav li a { color: #475569; }
+body[data-sidebar-style="4"] .sidebar-nav li a:hover { color: #0f172a; background: rgba(15, 23, 42, .06); }
+body[data-sidebar-style="4"] .sidebar-nav li a.active { color: #fff; background: #2e9e57; }
+body[data-sidebar-style="4"] .nav-group-title { color: #94a3b8; }
+body[data-sidebar-style="4"] .sidebar-footer { color: #334155; border-top-color: rgba(15, 23, 42, .1); }
+body[data-sidebar-style="4"] .sidebar-nav ul.sub-menu { background: #eef2f6; }
+body[data-sidebar-style="4"] .sidebar-nav ul.sub-menu li a:hover { background: #e2e8f0; }
+
+/* 模块切换：默认隐藏所有分组，按 data-panel 显示对应组 */
+body[data-sidebar-style="4"] .sidebar[data-panel] .sidebar-nav > li[data-group] { display: none; }
+body[data-sidebar-style="4"] .sidebar[data-panel="0"] .sidebar-nav > li[data-group="0"],
+body[data-sidebar-style="4"] .sidebar[data-panel="1"] .sidebar-nav > li[data-group="1"],
+body[data-sidebar-style="4"] .sidebar[data-panel="2"] .sidebar-nav > li[data-group="2"] { display: block; }
+
+/* ===============================================================
+   5. 悬停展开 Hover Expand
+   72 → 240 平滑过渡，文字延迟 80ms 淡入，ease-out 缓动
+   =============================================================== */
+body[data-sidebar-style="5"] .sidebar.page-sidebar {
+  top: 50px;
+  left: 0;
+  bottom: 0;
+  width: 72px;
+  background: #111827;
+  border-radius: 0 16px 16px 0;
+  box-shadow: 4px 0 22px rgba(15, 23, 42, .2);
+}
+body[data-sidebar-style="5"] .sidebar.page-sidebar:hover {
+  width: 240px;
+}
+body[data-sidebar-style="5"] .content-wrapper { margin-left: 72px; }
+body[data-sidebar-style="5"] .sidebar-brand {
+  padding: 0 21px;
+  color: #fff;
+}
+body[data-sidebar-style="5"] .sidebar-brand .brand-name,
+body[data-sidebar-style="5"] .sidebar-nav li a span,
+body[data-sidebar-style="5"] .nav-group-title,
+body[data-sidebar-style="5"] .sidebar-footer .user-meta,
+body[data-sidebar-style="5"] .sidebar-nav li a i.menu-right {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease-out .08s;
+}
+body[data-sidebar-style="5"] .sidebar.page-sidebar:hover .brand-name,
+body[data-sidebar-style="5"] .sidebar.page-sidebar:hover .sidebar-nav li a span,
+body[data-sidebar-style="5"] .sidebar.page-sidebar:hover .nav-group-title,
+body[data-sidebar-style="5"] .sidebar.page-sidebar:hover .sidebar-footer .user-meta,
+body[data-sidebar-style="5"] .sidebar.page-sidebar:hover .sidebar-nav li a i.menu-right {
+  opacity: 1;
+}
+body[data-sidebar-style="5"] .sidebar-nav { padding: 8px 12px 16px; }
+body[data-sidebar-style="5"] .sidebar-nav li a {
+  padding: 0 17px !important;
+  justify-content: flex-start;
+  color: #94a3b8;
+}
+body[data-sidebar-style="5"] .sidebar-nav li a:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+body[data-sidebar-style="5"] .sidebar-nav li a.active { color: #fff; background: #5bcd60; }
+body[data-sidebar-style="5"] .sidebar-footer { padding: 12px 19px; color: #94a3b8; border-top-color: rgba(255, 255, 255, .08); }
+body[data-sidebar-style="5"] .sidebar-nav ul.sub-menu { background: rgba(255, 255, 255, .05); }
+body[data-sidebar-style="5"] .sidebar-nav ul.sub-menu li a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* ===============================================================
+   6. 分组留白 + 底部收口 Grouped Nav + Sticky Footer
+   组间距 32px、组标题 11px 大写灰字、底部固定用户区、中间单独滚动
+   =============================================================== */
+body[data-sidebar-style="6"] .sidebar.page-sidebar {
+  top: 50px;
+  left: 0;
+  bottom: 0;
+  width: 240px;
+  background: #fbfcfe;
+  border-right: 1px solid rgba(15, 23, 42, .07);
+}
+body[data-sidebar-style="6"] .content-wrapper { margin-left: 240px; }
+body[data-sidebar-style="6"] .sidebar-brand { color: #0f172a; }
+body[data-sidebar-style="6"] .nav-group-title {
+  margin-top: 32px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: .1em;
+  padding-left: 12px;
+}
+body[data-sidebar-style="6"] .nav-group-title:first-child { margin-top: 6px; }
+body[data-sidebar-style="6"] .sidebar-nav { padding: 6px 12px 16px; }
+body[data-sidebar-style="6"] .sidebar-nav li a { color: #64748b; }
+body[data-sidebar-style="6"] .sidebar-nav li a:hover { color: #0f172a; background: rgba(15, 23, 42, .05); }
+body[data-sidebar-style="6"] .sidebar-nav li a.active { color: #fff; background: #2e9e57; box-shadow: 0 3px 10px rgba(46, 158, 87, .25); }
+body[data-sidebar-style="6"] .sidebar-scroll { background: #fbfcfe; }
+body[data-sidebar-style="6"] .sidebar-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: #ffffff;
+  color: #334155;
+  border-top: 1px solid rgba(15, 23, 42, .08);
+  box-shadow: 0 -6px 16px rgba(15, 23, 42, .04);
+}
+body[data-sidebar-style="6"] .sidebar-nav ul.sub-menu { background: #f1f5f9; }
+body[data-sidebar-style="6"] .sidebar-nav ul.sub-menu li a:hover { background: #e2e8f0; }
+
+/* ===============================================================
+   7. 风格切换器（右下角悬浮胶囊）
+   =============================================================== */
+.sb-switcher {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1050;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.sb-switcher-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 12.5px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .28);
+  transition: transform .18s ease-out, box-shadow .18s ease-out;
+}
+.sb-switcher-toggle:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, .34); }
+.sb-switcher-toggle > i:first-child { color: #5bcd60; font-size: 14px; }
+.sb-switcher-toggle .sb-toggle-arrow { color: #94a3b8; font-size: 10px; transition: transform .18s ease-out; }
+.sb-switcher.open .sb-toggle-arrow { transform: rotate(180deg); }
+.sb-switcher-panel {
+  position: absolute;
+  right: 0;
+  bottom: 50px;
+  width: 232px;
+  padding: 8px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, .2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity .18s ease-out, transform .18s ease-out, visibility .18s;
+}
+.sb-switcher.open .sb-switcher-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+.sb-switcher-title {
+  padding: 6px 10px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.sb-switcher-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .14s ease-out, color .14s ease-out;
+}
+.sb-switcher-item:hover { background: #f1f5f9; color: #0f172a; }
+.sb-switcher-item.active { background: #eaf7eb; color: #2e9e57; font-weight: 600; }
+.sb-switcher-item .sb-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+.sb-switcher-item.active .sb-num { background: #5bcd60; color: #fff; }
+.sb-switcher-item .sb-label { flex: 1; }
+.sb-switcher-item .sb-desc { font-size: 10.5px; color: #94a3b8; font-weight: 400; }
+
+/* ===============================================================
+   7.5 覆盖原 common.css 的 :visited / .hover 白色样式
+   原规则把已访问链接和展开父项设为白字 + 白色半透明背景，
+   在浅色主题下会看不见；这里回落到各主题的普通链接色。
+   :not(.active):not(:hover) 保证高亮态/悬停态仍由各自规则控制。
+   =============================================================== */
+body[data-sidebar-style="1"] .sidebar-nav li a:not(.active):not(:hover):visited,
+body[data-sidebar-style="1"] .sidebar-nav li a.hover:not(.active):not(:hover) { color: #64748b; background: transparent; }
+
+body[data-sidebar-style="2"] .sidebar-nav li a:not(.active):not(:hover):visited,
+body[data-sidebar-style="2"] .sidebar-nav li a.hover:not(.active):not(:hover) { color: #64748b; background: transparent; }
+
+body[data-sidebar-style="3"] .sidebar-nav li a:not(.active):not(:hover):visited,
+body[data-sidebar-style="3"] .sidebar-nav li a.hover:not(.active):not(:hover) { color: rgba(255, 255, 255, .82); background: transparent; }
+
+body[data-sidebar-style="4"] .sidebar-nav li a:not(.active):not(:hover):visited,
+body[data-sidebar-style="4"] .sidebar-nav li a.hover:not(.active):not(:hover) { color: #475569; background: transparent; }
+
+body[data-sidebar-style="5"] .sidebar-nav li a:not(.active):not(:hover):visited,
+body[data-sidebar-style="5"] .sidebar-nav li a.hover:not(.active):not(:hover) { color: #94a3b8; background: transparent; }
+
+body[data-sidebar-style="6"] .sidebar-nav li a:not(.active):not(:hover):visited,
+body[data-sidebar-style="6"] .sidebar-nav li a.hover:not(.active):not(:hover) { color: #64748b; background: transparent; }
+
+/* ===============================================================
+   8. 控制台：风格提示词卡片
+   =============================================================== */
+/* 微调原版留白：Betterlife 上方略收、进一步了解下方略放，仍保持疏朗 */
+body .home section.container-fluid { padding-top: 20%; }
+@media (min-width: 768px)  { body .home section.container-fluid { padding-top: 12%; } }
+@media (min-width: 1200px) { body .home section.container-fluid { padding-top: 10%; } }
+
+/* 卡片位于「进一步了解」下方；保留原版标题/按钮的疏朗样式，
+   仅做居中与宽度约束，保证卡片自身行高正常（不继承原版 120px 行高） */
+body .home .style-prompt-card {
+  text-align: left;
+  max-width: 920px;
+  margin: 28px auto 0;
+  line-height: 1.5;
+}
+
+.style-prompt-card {
+  margin: 18px 0 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, .06);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.style-prompt-card .sp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #f8fafc, #eef2f6);
+  border-bottom: 1px solid #e8edf3;
+}
+.style-prompt-card .sp-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 9px;
+  background: #5bcd60;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.style-prompt-card .sp-heading { display: flex; flex-direction: column; min-width: 0; }
+.style-prompt-card .sp-heading strong { font-size: 15px; color: #0f172a; line-height: 1.4; }
+.style-prompt-card .sp-heading span { font-size: 11.5px; color: #94a3b8; line-height: 1.5; }
+.style-prompt-card .sp-copy {
+  margin-left: auto;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.style-prompt-card .sp-copy:hover { background: #5bcd60; color: #fff; border-color: #5bcd60; }
+.style-prompt-card .sp-body { padding: 16px 18px 6px; }
+.style-prompt-card .sp-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+.style-prompt-card .sp-prompt {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 3px solid #5bcd60;
+  background: #f8fafc;
+  color: #334155;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.style-prompt-card .sp-foot {
+  padding: 10px 18px 14px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ===============================================================
+   9. 响应式 —— 小屏回退为原有行为
+   =============================================================== */
+@media (max-width: 767px) {
+  body[data-sidebar-style] .sidebar.page-sidebar {
+    position: absolute !important;
+    top: 50px;
+    left: 0;
+    bottom: auto;
+    width: 240px !important;
+    height: auto !important;
+    display: none !important;
+    border-radius: 0;
+  }
+  body[data-sidebar-style] .sidebar.page-sidebar.open-mobile { display: block !important; }
+  body[data-sidebar-style] .content-wrapper { margin-left: 0 !important; }
+  .sb-switcher { right: 12px; bottom: 12px; }
+}
+
+/* 窄屏：提示词卡片内部自适应，避免溢出 */
+@media (max-width: 600px) {
+  .style-prompt-card .sp-head { flex-wrap: wrap; gap: 8px; padding: 12px; }
+  .style-prompt-card .sp-copy { margin-left: 0; width: 100%; }
+  .style-prompt-card .sp-body,
+  .style-prompt-card .sp-foot { padding-left: 12px; padding-right: 12px; }
+  .style-prompt-card .sp-prompt { font-size: 13px; line-height: 1.7; padding: 11px 12px; }
+  body .home .style-prompt-card { margin: 10px 0 16px; }
+}

@@ -19,3 +19,4 @@
     <script type="text/javascript" src="{$template_url}js/common/bower/bower.min.js"></script>
     <script type="text/javascript" src="{$template_url}js/normal/common.js"></script>
     <script type="text/javascript" src="{$template_url}js/normal/layout.js"></script>
+    <script type="text/javascript" src="{$template_url}js/sidebar-switcher.js?v=3"></script>
