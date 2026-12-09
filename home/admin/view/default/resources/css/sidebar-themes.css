@@ -216,7 +216,7 @@ body[data-sidebar-style] .sidebar-nav ul.sub-menu li.nav-splitter {
 /* 分组标题 */
 body[data-sidebar-style] .nav-group-title {
   display: block;
-  padding: 0 12px;
+  padding: 0 12px 10px;
   margin-top: 18px;
   font-size: 11px;
   line-height: 28px;
@@ -389,6 +389,10 @@ body[data-sidebar-style="3"] .main-content { background: transparent !important;
 /* 深色磨砂背景上，控制台标题与副标题改白色 */
 body[data-sidebar-style="3"] .home .page-header,
 body[data-sidebar-style="3"] .home h2 { color: #fff; }
+/* 「进一步了解」加号圆圈：描边与十字改白色（原版为黑色） */
+body[data-sidebar-style="3"] .home .load-more h3.see-more span.plus { border-color: #fff; }
+body[data-sidebar-style="3"] .home .load-more h3.see-more span.plus > .plus::before,
+body[data-sidebar-style="3"] .home .load-more h3.see-more span.plus > .plus::after { background: #fff; }
 
 /* ===============================================================
    4. 双层图标轨 Rail + Panel
